@@ -14,22 +14,29 @@
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 19px/1.55 Jost,Futura,"Century Gothic",sans-serif}
-header>*,main,footer{width:min(var(--page),100% - 40px);margin-inline:auto}
+header,main,footer{width:min(var(--page),100% - 40px);margin-inline:auto}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
 :focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 img{display:block;width:100%;height:auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
-/* The menu stays at the top while the page scrolls. "contents" lets it stick past the header. */
+/* The bar stays at the top while the page scrolls: name on the left, menu on the right.
+   nav.js moves --shrink from 0 to 1; --by is how much smaller the text gets.
+   The margin makes up for the lost height, so the page never jumps. */
 html{scroll-padding-top:100px}
-header{display:contents}
-/* nav.js moves --shrink from 0 to 1; --by is how much smaller the links get (none on phones). The margin makes up for the lost height, so the page never jumps. */
-nav{--size:19px;--by:.15;--shrink:0;font-size:calc(var(--size)*(1 - var(--by)*var(--shrink)));margin-bottom:calc(var(--size)*1.55*var(--by)*var(--shrink));position:sticky;top:0;z-index:2;background:var(--bg);display:flex;flex-wrap:wrap;justify-content:center;gap:0 clamp(16px,3vw,24px);padding-block:18px;border-bottom:1px solid var(--line)}
+header{--size:19px;--by:.15;--shrink:0;--gap:clamp(32px,5vw,48px);font-size:calc(var(--size)*(1 - var(--by)*var(--shrink)));margin-bottom:calc(var(--gap) + var(--size)*1.55*var(--by)*var(--shrink));position:sticky;top:0;z-index:2;background:var(--bg);display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding-block:18px;border-bottom:1px solid var(--line)}
+nav{display:flex;flex-wrap:wrap;gap:0 clamp(16px,3vw,24px)}
 nav a{color:var(--soft);text-decoration:none;padding-block:7px}
 nav a:hover,nav a[aria-current],nav a.in{color:var(--ink);text-decoration:underline;text-underline-offset:.35em}
-@media(max-width:480px){nav{gap:0 3vw;--size:min(17px,4.1vw);--by:0}}
-.name{margin-block:0;padding-block:clamp(48px,9vw,88px);text-align:center;font-size:clamp(2.6rem,11.5vw,6.4rem);font-weight:300;line-height:1;letter-spacing:-.01em;text-transform:uppercase}
+.name{margin-block:0;font-size:1.2em;font-weight:300;line-height:1;text-transform:uppercase;white-space:nowrap}
 .name a{text-decoration:none}
+/* Phones: the two don't fit side by side. The name sits above and scrolls away; the menu stays. */
+@media(max-width:680px){
+  header{display:contents}
+  .name,nav{width:calc(100% - 40px);margin-inline:auto}
+  .name{padding-top:24px;font-size:1.9rem}
+  nav{position:sticky;top:0;z-index:2;background:var(--bg);justify-content:space-between;gap:0 3vw;font-size:min(17px,4.4vw);padding-block:12px;margin-bottom:var(--space);border-bottom:1px solid var(--line)}
+}
 
 .post{padding-bottom:var(--space);margin-bottom:var(--space);border-bottom:1px solid var(--line)}
 .post:last-child{border:0;margin-bottom:0}
