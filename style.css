@@ -148,5 +148,5 @@ iframe.cover.full{aspect-ratio:auto;height:calc(100cqw + 90px + var(--list))}
 footer{display:flex;justify-content:center;align-items:center;gap:8px;padding-block:32px;color:var(--soft);font-size:.9375rem}
 footer a{padding:10px}
 .icon svg{display:block;width:24px;fill:currentColor}
-.icon[href="feed.xml"] svg{padding:2px} /* this one fills its box, so it looks bigger than the rest */
+.icon[href="/feed.xml"] svg{padding:2px} /* this one fills its box, so it looks bigger than the rest */
 footer a:hover{color:var(--ink)}
