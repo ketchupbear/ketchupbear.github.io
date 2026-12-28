@@ -46,6 +46,11 @@ nav a:hover,nav a[aria-current],nav a.in{color:var(--ink);text-decoration:underl
 .words h2 a{text-decoration:none}
 .words h2 a:hover{text-decoration:underline}
 .post>:not(.words)+.words{margin-top:24px}
+/* .head: a title with its date and category underneath */
+.head:not(:last-child){margin-bottom:12px}
+.words .head>:not(.meta){margin-bottom:.2em}
+/* Titles in the Visuals list: a plain caption here, a large title on wide windows (below) */
+.words .caption{font-size:inherit;line-height:inherit;text-wrap:wrap}
 .words .meta{display:flex;flex-wrap:wrap;gap:0 16px;margin:0;color:var(--soft);font-size:.9375rem}
 .meta a{text-decoration:none;padding-block:4px}
 .meta a:hover{text-decoration:underline}
@@ -112,7 +117,7 @@ iframe.cover.full{aspect-ratio:auto;height:calc(100cqw + 90px + var(--list))}
 /* Photos line up with the words */
 .post:is(.finds,.visuals) img{max-width:var(--words);margin-inline:auto}
 
-/* Two columns (home and Beats). On phones this folds back to one, newest first. */
+/* Two columns (home, Beats and Finds). On phones this folds back to one, newest first. */
 @media(min-width:721px){
   .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;align-items:start}
   .pair .post{padding:0;margin:0 0 48px;border:0}
@@ -128,10 +133,49 @@ iframe.cover.full{aspect-ratio:auto;height:calc(100cqw + 90px + var(--list))}
   .pair .cloud svg{width:52px;padding:12px}
   .pair .tall>*{width:100%}
 }
+/* Wide windows: a 1200px page on a 12-column grid. Everything below this width stays as above. */
+@media(min-width:1100px){
+  :root{--page:1200px;--gutter:48px}
+  .pair{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--gutter)}
+  .pair .words{max-width:none}
+  .pair.placed{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1px;row-gap:0}   /* columns.js sets each place */
+  .pair.placed .post{margin:0}
+  .covers{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--gutter)}
+  .credits ul{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--gutter)}
+
+  /* Posts: title in columns 1 to 4, everything else from column 5 */
+  main>.post{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);align-items:start}
+  main>.post>*{grid-column:5/-1}
+  main>.post:not(.discography){
+    &>.words{display:contents}
+    &>.words>*{grid-column:5/-1;max-width:var(--words)}
+    &>.words>.head{grid-column:1/span 4;grid-row:1/span 60;margin:0}
+    & .head>:is(h1,h2){font-size:2.25rem;line-height:1.2;text-wrap:balance}
+    &>:not(.words)+.words>:nth-child(2){margin-top:20px}
+    &>.tall{width:100%;margin-inline:0}
+    &>:is(.player,.cloud){width:100%;margin-inline:0}
+    &>img,&>a>img{max-width:var(--words);margin-inline:0}
+  }
+  /* A release's own page: cover on the left, words on the right */
+  main>.post.discography{
+    &>.tall{grid-column:1/span 6;width:100%}
+    &>.words{grid-column:7/-1;margin:0}
+  }
+}
 @media(max-width:720px){
   .pair{display:flex;flex-direction:column}
   .pair>div{display:contents}
 }
+
+/* Home: all the notes in one tile, so none of them reads as a caption */
+.pair .tile{padding:24px 26px 28px;background:var(--panel)}
+.tile h2{margin:0 0 .5em;font-weight:400;font-size:1.75rem;line-height:1.2}
+.tile ul{margin:0;padding:0;list-style:none;line-height:1.35}
+.tile li{padding-block:13px;border-top:1px solid var(--line)}
+.tile li:last-child{padding-bottom:0}
+.tile li a{text-decoration-color:var(--faint)}
+.tile li a:hover{text-decoration-color:currentColor}
+.tile small{display:block;margin-top:4px;color:var(--soft);font-size:.9375rem}
 
 .bare .title,.bare h2 a{text-decoration:underline;text-decoration-color:var(--faint);text-decoration-thickness:1px}
 .bare .title:hover,.bare h2 a:hover{text-decoration-color:currentColor}
