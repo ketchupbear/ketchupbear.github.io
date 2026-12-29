@@ -1,12 +1,13 @@
 // One audio element shared by every player, so only one beat plays at a time.
-{
-  const audio = new Audio();
-  let current = null;
+(() => {
   const players = [...document.querySelectorAll(".player")].map((el) => ({
     el, src: el.dataset.src, peaks: [], at: 0, length: 0,
     canvas: el.querySelector("canvas"), button: el.querySelector("button"),
     range: el.querySelector("input"), time: el.querySelector(".time"),
   }));
+  if (!players.length) return;
+  const audio = new Audio();
+  let current = null;
   const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
   function draw(p) {
@@ -85,4 +86,4 @@
   const redraw = () => players.forEach(draw);
   addEventListener("resize", redraw);
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redraw);
-}
+})();

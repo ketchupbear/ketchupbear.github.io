@@ -1,13 +1,17 @@
 // Home and Beats on wide windows: three columns, newest first, each post in the highest open spot.
 // On Home, wide videos take two columns and switch sides. The page arrives with two columns,
 // so it still works without this file, and smaller windows keep those two.
-{
+(() => {
   const pair = document.querySelector(".pair");
+  if (!pair) return;
   const halves = [...pair.children].map((half) => [half, [...half.children]]);
   const posts = halves.flatMap(([, list]) => list).sort((a, b) => a.style.order - b.style.order);
   const wide = matchMedia("(min-width: 1100px)"); // Same width as the grid in style.css.
   const gap = 48; // Space under each post.
-  const span = (post) => (pair.matches(".bare") && post.querySelector(":scope > .video") ? 2 : 1);
+  const span = (post) => {
+    const video = post.querySelector(":scope > .video");
+    return video && !video.closest(".tall") ? 2 : 1;
+  };
 
   // Works out where everything goes. sides: 0 (left) or 1 (right) for each wide video in turn.
   // slack: how much lower a spot may be and still win because it is further right.
@@ -67,4 +71,4 @@
 
   if (wide.matches) arrange();
   wide.addEventListener("change", arrange);
-}
+})();
